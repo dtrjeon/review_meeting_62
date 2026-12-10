@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제62기 수지주일반 강평회</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2f4e;
+    --blue: #2c5282;
+    --sky: #4a90c4;
+    --light: #eaf1f8;
+    --accent: #c0392b;
+    --gold: #b8860b;
+    --text: #1e2d3d;
+    --muted: #6b7c93;
+    --bg: #f0f4f9;
+    --white: #ffffff;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; max-width: 100%; }
+    .tab-nav { display: none; }
+    .tab-panel { display: block !important; page-break-before: always; }
+    .tab-panel:first-of-type { page-break-before: avoid; }
+  }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Top Header ── */
+  .top-header {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 16px 16px 0;
+  }
+  .top-header .klass {
+    font-size: 11px;
+    letter-spacing: .15em;
+    color: #8ab4d4;
+    margin-bottom: 4px;
+  }
+  .top-header h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    margin-bottom: 12px;
+  }
+
+  /* ── Tab Nav ── */
+  .tab-nav {
+    display: flex;
+    justify-content: stretch;
+    gap: 0;
+    padding: 0;
+    width: 100%;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,.12);
+    color: rgba(255,255,255,.7);
+    border: none;
+    padding: 12px 8px;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    letter-spacing: .02em;
+    transition: background .15s, color .15s;
+    white-space: nowrap;
+    flex: 1;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,.2); color: white; }
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--navy);
+  }
+
+  /* ── Page ── */
+  .page {
+    max-width: 100%;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: none;
+    min-height: 60vh;
+  }
+
+  /* ── Tab Panels ── */
+  .tab-panel { display: none; padding: 20px 16px 40px; }
+  .tab-panel.active { display: block; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 40px; }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--light);
+  }
+  .section-num {
+    width: 26px; height: 26px;
+    background: var(--navy); color: white;
+    border-radius: 50%;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title h2 { font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: .04em; }
+
+  /* ── Period ── */
+  .period-box {
+    background: var(--light);
+    border-left: 4px solid var(--sky);
+    padding: 13px 18px;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px; color: var(--navy);
+  }
+  .period-box strong { font-weight: 700; }
+  .period-badge {
+    display: inline-block; margin-left: 10px;
+    background: var(--navy); color: white;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 10px; border-radius: 20px;
+  }
+
+  /* ── Tables ── */
+  .stats-table, .comp-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+  }
+  .stats-table th, .comp-table th {
+    background: var(--navy); color: white;
+    padding: 9px 12px; font-weight: 600;
+    text-align: center; font-size: 12px; letter-spacing: .03em;
+  }
+  .stats-table td, .comp-table td {
+    padding: 9px 12px; text-align: center;
+    border-bottom: 1px solid #dee6ef; vertical-align: middle;
+  }
+  .stats-table tr:nth-child(odd) td { background: var(--light); }
+  .stats-table tr:nth-child(even) td { background: white; }
+  .stats-table tr.row-61 td { background: #deeaf7; }
+  .stats-table tr.row-61-sub td { background: #eef4fb; border-bottom: 2px solid #b8cfe8; }
+  .stats-table tr.row-60 td { background: #f5f5f5; }
+  .stats-table tr.row-60-sub td { background: #ffffff; }
+  .label-col { font-weight: 600; color: var(--navy); text-align: center; }
+  .muted-val { color: var(--muted); font-size: 11px; }
+  .muted-label { color: var(--muted); font-weight: 400; font-size: 11px; }
+
+  .comp-table tr:nth-child(odd) td { background: var(--light); color: var(--text); }
+  .comp-table tr:nth-child(even) td { background: white; color: var(--text); }
+  .comp-table .stage-cell { text-align: center; font-weight: 700; font-size: 12px; color: white; }
+  .comp-table .count-cell { text-align: center; font-weight: 700; color: var(--navy); }
+  .comp-table .names-cell { text-align: left; line-height: 1.7; color: var(--text); }
+  .comp-table tfoot td {
+    background: var(--navy) !important; color: white;
+    font-weight: 700; text-align: center;
+    padding: 10px 12px; font-size: 13px;
+  }
+
+  .s5 { background: #1a2f4e; }
+  .s4 { background: #1e4272; }
+  .s3 { background: #2c5282; }
+  .s2 { background: #3b6ea5; }
+  .s1 { background: #4a90c4; }
+
+  /* ── Badges ── */
+  .helper-badge {
+    display: inline-block; background: var(--gold); color: white;
+    font-size: 10px; font-weight: 700;
+    padding: 1px 7px; border-radius: 10px; vertical-align: middle;
+  }
+  .rate-highlight { font-weight: 700; color: var(--accent); font-size: 14px; }
+
+  /* ── Rate note ── */
+  .rate-note {
+    margin-top: 10px; font-size: 12px;
+    color: var(--muted); padding-left: 2px;
+  }
+
+  /* ── Placeholder (신임훈련자 / 62기일정) ── */
+  .placeholder {
+    text-align: center; padding: 60px 20px;
+    color: var(--muted);
+  }
+  .placeholder .icon { font-size: 40px; margin-bottom: 16px; }
+  .placeholder p { font-size: 14px; line-height: 1.8; }
+
+  /* ── Footer ── */
+  .tab-footer {
+    margin-top: 40px; padding-top: 20px;
+    border-top: 1px solid #ccd8e5;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--muted);
+  }
+  .total-badge {
+    background: var(--navy); color: white;
+    padding: 5px 16px; border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+  }
+
+  /* ── 모바일 최적화 ── */
+  .stats-table, .comp-table { font-size: 12px; }
+  .stats-table th, .comp-table th { padding: 7px 5px; font-size: 11px; }
+  .stats-table td, .comp-table td { padding: 7px 5px; }
+  .comp-table .names-cell { font-size: 11px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 24px; }
+  .tab-footer { flex-direction: column; gap: 8px; text-align: center; }
+  .section-title h2 { font-size: 14px; }
+  .period-box { font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- Top Header -->
+<div class="top-header">
+  <div class="klass">제 62 기 · 수지주일반 · 강평회</div>
+  <h1>학 사 보 고</h1>
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('report', this)">📋 학사보고</button>
+    <button class="tab-btn" onclick="switchTab('schedule', this)">📅 제63기 일정</button>
+    <button class="tab-btn" onclick="switchTab('newbie', this)">📝 비고</button>
+    <button class="tab-btn" onclick="switchTab('account', this)">💰 회계</button>
+  </nav>
+</div>
+
+<div class="page">
+
+  <!-- ══ TAB 1: 학사보고 ══ -->
+  <div class="tab-panel active" id="tab-report">
+
+    <!-- 1. 훈련 기간 -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-num">1</div>
+        <h2>훈련 기간</h2>
+      </div>
+      <div class="period-box">
+        <strong>2026년 8월 30일(일)</strong> ~ <strong>2026년 11월 29일(일)</strong>
+        <span class="period-badge">총 14주</span>
+      </div>
+    </div>
+
+    <!-- 2. 현장 훈련 통계 -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-num">2</div>
+        <h2>현장 훈련 통계</h2>
+      </div>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>기수</th>
+            <th>복음제시</th>
+            <th>결신</th>
+            <th>거절/보류</th>
+            <th>확신</th>
+            <th>이미신자</th>
+            <th>결신율</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-61">
+            <td class="label-col">제62기</td>
+            <td><strong>124명</strong></td>
+            <td><strong>57명</strong></td>
+            <td>28명</td>
+            <td>7명</td>
+            <td>32명</td>
+            <td><strong class="rate-highlight">67.1%</strong></td>
+          </tr>
+          <tr class="row-61-sub">
+            <td class="muted-label">비율</td>
+            <td class="muted-val">100%</td>
+            <td class="muted-val">46.0%</td>
+            <td class="muted-val">22.6%</td>
+            <td class="muted-val">5.6%</td>
+            <td class="muted-val">25.8%</td>
+            <td class="muted-val">—</td>
+          </tr>
+          <tr class="row-60">
+            <td class="label-col">제61기</td>
+            <td><strong>134명</strong></td>
+            <td>50명</td>
+            <td>25명</td>
+            <td>14명</td>
+            <td>45명</td>
+            <td><strong>66.7%</strong></td>
+          </tr>
+          <tr class="row-60-sub">
+            <td class="muted-label">비율</td>
+            <td class="muted-val">100%</td>
+            <td class="muted-val">37.3%</td>
+            <td class="muted-val">18.7%</td>
+            <td class="muted-val">10.4%</td>
+            <td class="muted-val">33.6%</td>
+            <td class="muted-val">—</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="rate-note">※ 제62기 결신율 <span class="rate-highlight">67.1%</span> — 결신 57명 / 응답 가능 인원(이미신자·확신 제외) 85명 기준 (대상자 152명 중 복음제시 124명)</p>
+      <p class="rate-note" style="margin-top:3px;">※ 제61기 결신율 <strong>66.7%</strong> — 결신 50명 / 응답 가능 인원 75명 기준</p>
+    </div>
+
+    <!-- 3. 단계별 수료자 현황 -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-num">3</div>
+        <h2>단계별 수료자 현황</h2>
+      </div>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width:68px">단계</th>
+            <th style="text-align:left">수 료 자</th>
+            <th style="width:60px">인원</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="stage-cell s5">5단계</td>
+            <td class="names-cell">성기현, 신명순, 이미경</td>
+            <td class="count-cell">3명</td>
+          </tr>
+          <tr>
+            <td class="stage-cell s4">4단계</td>
+            <td class="names-cell">김성현, 이지영, 임원기, 임주현</td>
+            <td class="count-cell">4명</td>
+          </tr>
+          <tr>
+            <td class="stage-cell s3">3단계</td>
+            <td class="names-cell">김용대, 김희정, 박길순, 박희철, 배현주, 신대용, 안희정, 이나경, 이선영</td>
+            <td class="count-cell">9명</td>
+          </tr>
+          <tr>
+            <td class="stage-cell s2">2단계</td>
+            <td class="names-cell">강동우, 김정옥, 김진우, 송유미, 이지연, 정현주, 조은진, 최정화</td>
+            <td class="count-cell">8명</td>
+          </tr>
+          <tr>
+            <td class="stage-cell s1">1단계</td>
+            <td class="names-cell">구도영, 김소형, 김재진, 박정인, 방봉미, 안혜경, 원준환, 이숙희, 최창숙</td>
+            <td class="count-cell">9명</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>합계</td>
+            <td>5개 단계 전원 수료 조건 완료</td>
+            <td>33명</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- 4. 제62기 신청 현황 -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-num">4</div>
+        <h2>제63기 신청 현황</h2>
+      </div>
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>1단계</th>
+            <th>2단계</th>
+            <th>3단계</th>
+            <th>4단계</th>
+            <th>5단계</th>
+            <th>합계</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="label-col">신청</td>
+            <td><strong>1명</strong></td>
+            <td><strong>3명</strong></td>
+            <td><strong>4명</strong></td>
+            <td><strong>4명</strong></td>
+            <td><strong>1명</strong></td>
+            <td><strong style="color:var(--navy)">13명</strong></td>
+          </tr>
+          <tr>
+            <td class="label-col">62기 수료자</td>
+            <td class="muted-val">—</td>
+            <td>9명</td>
+            <td>8명</td>
+            <td>9명</td>
+            <td>4명</td>
+            <td><strong style="color:var(--navy)">30명</strong></td>
+          </tr>
+          <tr>
+            <td class="label-col" style="color:var(--accent)">미신청자</td>
+            <td class="muted-val">—</td>
+            <td style="font-size:12px;line-height:1.8">김소형<br>김재진<br>박정인<br>방봉미<br>이숙희<br>최창숙</td>
+            <td style="font-size:12px;line-height:1.8">김정옥<br>김진우<br>송유미<br>이지연<br>조은진</td>
+            <td style="font-size:12px;line-height:1.8">김용대<br>김희정<br>박길순<br>박희철<br>이나경</td>
+            <td style="font-size:12px;line-height:1.8">김성현<br>이지영<br>임주현</td>
+            <td style="font-weight:700;color:var(--accent)">19명</td>
+          </tr>
+        </tbody>
+      </table>
+      <details class="fold">
+        <summary>신청자 명단 (13명)</summary>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width:68px">단계</th>
+            <th style="text-align:left">신 청 자</th>
+            <th style="width:60px">인원</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="stage-cell s1">1단계</td>
+            <td class="names-cell">박보람</td>
+            <td class="count-cell">1명</td>
+          </tr>
+          <tr>
+            <td class="stage-cell s2">2단계</td>
+            <td class="names-cell">구도영, 안혜경, 원준환</td>
+            <td class="count-cell">3명</td>
+          </tr>
+          <tr>
+            <td class="stage-cell s3">3단계</td>
+            <td class="names-cell">강동우, 정현주, 최정화, 한지원</td>
+            <td class="count-cell">4명</td>
+          </tr>
+          <tr>
+            <td class="stage-cell s4">4단계</td>
+            <td class="names-cell">배현주, 신대용, 안희정, 이선영</td>
+            <td class="count-cell">4명</td>
+          </tr>
+          <tr>
+            <td class="stage-cell s5">5단계</td>
+            <td class="names-cell">임원기</td>
+            <td class="count-cell">1명</td>
+          </tr>
+        </tbody>
+      </table>
+      </details>
+
+    </div>
+
+    <div class="tab-footer">
+      <span>2026년 5월 24일</span>
+      <span class="total-badge">총 수료 33명</span>
+    </div>
+  </div>
+
+  <!-- ══ TAB 3: 비고 ══ -->
+  <div class="tab-panel" id="tab-newbie">
+    <div class="section" style="margin-bottom:32px">
+      <div class="section-title">
+        <h2>전도폭발훈련 스탭 교육</h2>
+      </div>
+      <h3 style="font-size:15px;color:var(--navy);margin:16px 0 8px">1) 2027 JUST EE 지도자 임상훈련 일정 및 신청자</h3>
+      <div style="overflow-x:auto">
+      <table class="comp-table" style="min-width:560px">
+        <thead>
+          <tr><th rowspan="2">회차</th><th rowspan="2">일정</th><th rowspan="2">기지교회</th><th colspan="4">접수</th></tr>
+          <tr><th>분주반</th><th>수주반</th><th>화요반</th><th>교역자</th></tr>
+        </thead>
+        <tbody><tr><td>355회</td><td>2/22(월)-2/26(금)</td><td>광주동명교회</td><td></td><td></td><td></td><td></td></tr><tr><td>356회</td><td>4/19(월)-4/23(금)</td><td>계산교회</td><td></td><td></td><td></td><td></td></tr><tr><td>357회</td><td>5/17(월)-5/21(금)</td><td>남서울은혜교회</td><td>임대성</td><td></td><td>김현진, 이지윤</td><td>김승현</td></tr><tr><td>358회</td><td>8/23(월)-8/27(금)</td><td>국군중앙교회</td><td></td><td></td><td></td><td>원지환, 이정민, 이현지, 최찬용</td></tr><tr><td>359회</td><td>9/6(월)-9/10(금)</td><td>수영로교회</td><td></td><td></td><td></td><td></td></tr><tr><td>360회</td><td>9/27(월)-10/1(금)</td><td>금란교회</td><td></td><td></td><td></td><td></td></tr><tr><td>361회</td><td>10/11(월)-10/15(금)</td><td>할렐루야교회</td><td>고영미</td><td></td><td>복경미</td><td>김주애, 채다인</td></tr><tr><td>362회</td><td>10/18(월)-10/21(목)</td><td>글로벌디사이플교회</td><td></td><td></td><td></td><td>전평화(자비)</td></tr><tr><td>363회</td><td>10/25(월)-10/29(금)</td><td>화평교회</td><td></td><td>박선영, 차복심</td><td></td><td></td></tr></tbody>
+      </table>
+      </div>
+      <h3 style="font-size:15px;color:var(--navy);margin:28px 0 8px">2) 2027 JUST EE 고급단계 강사 세미나</h3>
+      <div class="period-box">각 반에서 단계별(2-4) 1명씩 예산 지원 가능 (반별 4명, 총 12명)</div>
+      <table class="comp-table" style="margin-top:10px">
+        <thead><tr><th>일정</th><th>훈련장소</th><th>강의 시간</th></tr></thead>
+        <tbody><tr><td>1/25(월)</td><td>새문안교회</td><td rowspan="4">오전 10시 – 오후 5시</td></tr><tr><td>1/26(화)</td><td>사랑의교회</td></tr><tr><td>1/28(목)</td><td>수영로교회</td></tr><tr><td>1/30(토)</td><td>광주동명교회</td></tr></tbody>
+      </table>
+      <h3 style="font-size:15px;color:var(--navy);margin:28px 0 8px">3) 2027년 임원 모임 일정</h3>
+      <div class="period-box">각 반 임원 변동으로 인해 63기 개강 전 임원 모임 진행 필요</div>
+      <h3 style="font-size:15px;color:var(--navy);margin:28px 0 8px">4) 2027년 전도폭발팀 수련회 일정</h3>
+      <div class="period-box"><strong>일시</strong> : 2027년 2월 13일(토) 오전 10시<br><strong>장소</strong> : 분당채플 그레이스홀</div>
+    </div>
+  </div>
+  <div class="tab-panel" id="tab-schedule">
+
+    <!-- 주요 일정 -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-num">1</div>
+        <h2>주요 일정</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="info-card" style="border-left-color:#b8860b">
+          <div class="info-label">🙏 개강 준비 기도회</div>
+          <div class="info-value">2027년 2월 14일(일) 오후 3시 30분</div>
+          <div class="info-sub">개강 2주 전 · 수지성전 아가페 채플 403호</div>
+        </div>
+        <div class="info-card" style="border-left-color:#1a2f4e">
+          <div class="info-label">🎓 개강일</div>
+          <div class="info-value">2027년 2월 28일(일) 오후 3시 30분</div>
+          <div class="info-sub">1주차 시작</div>
+        </div>
+        <div class="info-card" style="border-left-color:#2c5282">
+          <div class="info-label">📆 훈련 기간</div>
+          <div class="info-value">2027년 2월 28일(일) ~ 5월 말</div>
+          <div class="info-sub">12주 훈련 + 수료식</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 월별 달력 -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-num">2</div>
+        <h2>63기 수지주일반 주차별 일정</h2>
+      </div>
+
+      <div class="cal-month">
+        <div class="cal-month-title">2027년 2월</div>
+        <table class="cal-table">
+          <thead><tr><th>주차</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th class="sun">일</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr class="pre-week">
+              <td class="week-num">사전</td>
+              <td colspan="4" class="cal-empty"></td>
+              <td></td><td></td>
+              <td class="sun special-day">14일</td>
+              <td class="note-cell">🙏 개강 준비 기도회<br><span class="note-time">오후 3:30 · 수지성전 아가페 채플 403호</span></td>
+            </tr>
+            <tr class="week-row w1">
+              <td class="week-num">1주</td>
+              <td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td>
+              <td class="sun opening-day">28</td><td class="note-cell">🎓 개강 <span class="note-time">오후 3:30</span><br>📖 1단계 OT 반장진행</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cal-month">
+        <div class="cal-month-title">2027년 3월</div>
+        <table class="cal-table">
+          <thead><tr><th>주차</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th class="sun">일</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr class="week-row w2">
+              <td class="week-num">2주</td>
+              <td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td>
+              <td class="sun">7</td><td class="note-cell">👥 그룹모임 / 🤝 코이노니아 언약<br>🍽️ 개강만찬</td>
+            </tr>
+            <tr class="week-row w3">
+              <td class="week-num">3주</td>
+              <td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td>
+              <td class="sun">14</td><td class="note-cell">🏛️ 전체보고<br>📖 3과 반장진행</td>
+            </tr>
+            <tr class="week-row w4">
+              <td class="week-num">4주</td>
+              <td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td>
+              <td class="sun">21</td><td class="note-cell">👥 그룹모임<br>&nbsp;</td>
+            </tr>
+            <tr class="week-row w5">
+              <td class="week-num">5주</td>
+              <td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td>
+              <td class="sun">28</td><td class="note-cell">🏛️ 전체보고<br>&nbsp;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cal-month">
+        <div class="cal-month-title">2027년 4월</div>
+        <table class="cal-table">
+          <thead><tr><th>주차</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th class="sun">일</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr class="week-row w6">
+              <td class="week-num">6주</td>
+              <td>29</td><td>30</td><td>31</td><td>1</td><td>2</td><td>3</td>
+              <td class="sun">4</td><td class="note-cell">🙏 기도후원자 초청<br><span style="font-size:10px;color:var(--muted)">(전체보고 및 그룹모임)</span></td>
+            </tr>
+            <tr class="week-row w7">
+              <td class="week-num">7주</td>
+              <td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td>
+              <td class="sun">11</td><td class="note-cell">👥 그룹모임<br>&nbsp;</td>
+            </tr>
+            <tr class="week-row w8">
+              <td class="week-num">8주</td>
+              <td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td>
+              <td class="sun">18</td><td class="note-cell">📊 중간점검<br>📖 7과 반장진행</td>
+            </tr>
+            <tr class="week-row w9">
+              <td class="week-num">9주</td>
+              <td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td>
+              <td class="sun">25</td><td class="note-cell">👥 그룹모임<br>&nbsp;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cal-month">
+        <div class="cal-month-title">2027년 5월</div>
+        <table class="cal-table">
+          <thead><tr><th>주차</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th class="sun">일</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr class="week-row w10">
+              <td class="week-num">10주</td>
+              <td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td>1</td>
+              <td class="sun">2</td><td class="note-cell">🏛️ 전체보고<br>📸 사진촬영</td>
+            </tr>
+            <tr class="week-row w11">
+              <td class="week-num">11주</td>
+              <td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+              <td class="sun">9</td><td class="note-cell">👥 그룹모임<br>&nbsp;</td>
+            </tr>
+            <tr class="week-row w12">
+              <td class="week-num">12주</td>
+              <td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td>
+              <td class="sun end-13">16</td><td class="note-cell">🏁 최종평가<br>📖 11~12과 반장진행</td>
+            </tr>
+            <tr class="week-row w13">
+              <td class="week-num">13주</td>
+              <td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td>
+              <td class="sun end-14">23</td><td class="note-cell">🎓 수료식<br><span style="font-size:10px;color:var(--muted)">(수료만찬)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div><!-- tab-schedule -->
+
+  <!-- ══ TAB 4: 회계 ══ -->
+  <div class="tab-panel" id="tab-account">
+    <div class="section">
+      <div class="section-title">
+        <div class="section-num">💰</div>
+        <h2>61기 전폭 수주반 일반 회계</h2>
+      </div>
+      <table class="acc-table">
+        <thead>
+          <tr><th>날짜</th><th>내역</th><th>수입</th><th>지출</th><th>잔액</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>12/11</td><td class="acc-name">60기 이월</td><td class="acc-num">233,112</td><td></td><td class="acc-bal">233,112</td></tr>
+          <tr><td>1/5</td><td class="acc-name">이지혜반장님 찬조</td><td class="acc-num">500,000</td><td></td><td class="acc-bal">733,112</td></tr>
+          <tr><td>1/25</td><td class="acc-name">전태룡총무님 찬조</td><td class="acc-num">100,000</td><td></td><td class="acc-bal">833,112</td></tr>
+          <tr><td>2/19</td><td class="acc-name">기도회(떡)</td><td></td><td class="acc-num">80,000</td><td class="acc-bal">753,112</td></tr>
+          <tr><td></td><td class="acc-name">기도회(간식)</td><td></td><td class="acc-num">56,914</td><td class="acc-bal">696,198</td></tr>
+          <tr><td></td><td class="acc-name">기도회간식 교회지원</td><td class="acc-num">136,914</td><td></td><td class="acc-bal">833,112</td></tr>
+          <tr><td>2/22</td><td class="acc-name">박정인 교사님 찬조</td><td class="acc-num">200,000</td><td></td><td class="acc-bal">1,033,112</td></tr>
+          <tr><td></td><td class="acc-name">정도상 교사님 찬조</td><td class="acc-num">100,000</td><td></td><td class="acc-bal">1,133,112</td></tr>
+          <tr><td>2/28</td><td class="acc-name">1주차 간식(김밥)</td><td></td><td class="acc-num">240,000</td><td class="acc-bal">893,112</td></tr>
+          <tr><td>3/1</td><td class="acc-name">5단계 교재비</td><td class="acc-num">204,000</td><td></td><td class="acc-bal">1,097,112</td></tr>
+          <tr><td>3/3</td><td class="acc-name">2단계 교재비</td><td class="acc-num">477,000</td><td></td><td class="acc-bal">1,574,112</td></tr>
+          <tr><td>3/5</td><td class="acc-name">3단계 교재비</td><td class="acc-num">360,000</td><td></td><td class="acc-bal">1,934,112</td></tr>
+          <tr><td>3/6</td><td class="acc-name">1단계 교재비</td><td class="acc-num">770,000</td><td></td><td class="acc-bal">2,704,112</td></tr>
+          <tr><td>3/7</td><td class="acc-name">4단계 교재비</td><td class="acc-num">195,000</td><td></td><td class="acc-bal">2,899,112</td></tr>
+          <tr><td></td><td class="acc-name">개강만찬 교회지원</td><td class="acc-num">500,000</td><td></td><td class="acc-bal">3,399,112</td></tr>
+          <tr><td>3/8</td><td class="acc-name">개강만찬 도시락</td><td></td><td class="acc-num">768,000</td><td class="acc-bal">2,631,112</td></tr>
+          <tr><td>3/9</td><td class="acc-name">전폭본부_주교재</td><td></td><td class="acc-num">1,135,000</td><td class="acc-bal">1,496,112</td></tr>
+          <tr><td>3/9</td><td class="acc-name">전폭본부_부교재</td><td></td><td class="acc-num">359,000</td><td class="acc-bal">1,137,112</td></tr>
+          <tr><td>3/9</td><td class="acc-name">정기환 교사님 찬조</td><td class="acc-num">500,000</td><td></td><td class="acc-bal">1,637,112</td></tr>
+          <tr><td>3/10</td><td class="acc-name">교재비(개인)</td><td class="acc-num">19,500</td><td></td><td class="acc-bal">1,656,612</td></tr>
+          <tr><td>3/14</td><td class="acc-name">3주차 간식</td><td></td><td class="acc-num">25,390</td><td class="acc-bal">1,631,222</td></tr>
+          <tr><td>3/22</td><td class="acc-name">이지영훈련자님 찬조</td><td class="acc-num">150,000</td><td></td><td class="acc-bal">1,781,222</td></tr>
+          <tr><td>3/28</td><td class="acc-name">기후자선물 교회지원</td><td class="acc-num">230,210</td><td></td><td class="acc-bal">2,011,432</td></tr>
+          <tr><td>3/29</td><td class="acc-name">기도후원자 선물</td><td></td><td class="acc-num">290,070</td><td class="acc-bal">1,721,362</td></tr>
+          <tr><td></td><td class="acc-name">기도후원자선물포장지</td><td></td><td class="acc-num">23,630</td><td class="acc-bal">1,697,732</td></tr>
+          <tr><td></td><td class="acc-name">이미경훈련자님 교재비</td><td class="acc-num">5,500</td><td></td><td class="acc-bal">1,703,232</td></tr>
+          <tr><td></td><td class="acc-name">계인선 헬퍼님 찬조</td><td class="acc-num">200,000</td><td></td><td class="acc-bal">1,903,232</td></tr>
+          <tr><td></td><td class="acc-name">장유미 회계 찬조</td><td class="acc-num">200,000</td><td></td><td class="acc-bal">2,103,232</td></tr>
+          <tr><td></td><td class="acc-name">5주차 간식(로아커 등)</td><td></td><td class="acc-num">65,480</td><td class="acc-bal">2,037,752</td></tr>
+          <tr><td>4/2</td><td class="acc-name">6주차 간식(찰떡파이 등)</td><td></td><td class="acc-num">39,900</td><td class="acc-bal">1,997,852</td></tr>
+          <tr><td>4/5</td><td class="acc-name">기후자간식비 교회지원</td><td class="acc-num">440,000</td><td></td><td class="acc-bal">2,437,852</td></tr>
+          <tr><td>4/5</td><td class="acc-name">기후자간식비 (샌드위치)</td><td></td><td class="acc-num">483,000</td><td class="acc-bal">1,954,852</td></tr>
+          <tr><td>4/10</td><td class="acc-name">7주차 김밥</td><td></td><td class="acc-num">265,000</td><td class="acc-bal">1,689,852</td></tr>
+          <tr><td>4/11</td><td class="acc-name">7주차 간식(하루견과 등)</td><td></td><td class="acc-num">43,800</td><td class="acc-bal">1,646,052</td></tr>
+          <tr><td>4/12</td><td class="acc-name">최초풀복음상</td><td></td><td class="acc-num">11,000</td><td class="acc-bal">1,635,052</td></tr>
+          <tr><td>4/25</td><td class="acc-name">간식(초콜릿)</td><td></td><td class="acc-num">23,120</td><td class="acc-bal">1,611,932</td></tr>
+          <tr><td>4/26</td><td class="acc-name">복사카드</td><td></td><td class="acc-num">10,000</td><td class="acc-bal">1,601,932</td></tr>
+          <tr><td>4/26</td><td class="acc-name">9주차 김밥</td><td></td><td class="acc-num">225,000</td><td class="acc-bal">1,376,932</td></tr>
+          <tr><td>4/29</td><td class="acc-name">10주차 간식(임실치즈)</td><td></td><td class="acc-num">22,000</td><td class="acc-bal">1,354,932</td></tr>
+          <tr><td>5/13</td><td class="acc-name">11주차 간식(에너지바 등)</td><td></td><td class="acc-num">83,750</td><td class="acc-bal">1,271,182</td></tr>
+          <tr><td>5/22</td><td class="acc-name">수료증, 뱃지 교회지원</td><td class="acc-num">141,000</td><td></td><td class="acc-bal">1,412,182</td></tr>
+          <tr><td></td><td class="acc-name">수료증, 뱃지</td><td></td><td class="acc-num">216,000</td><td class="acc-bal">1,196,182</td></tr>
+          <tr><td>5/24</td><td class="acc-name">수료만찬 교회지원</td><td class="acc-num">480,000</td><td></td><td class="acc-bal">1,676,182</td></tr>
+          <tr><td></td><td class="acc-name">수료만찬(미젠)</td><td></td><td class="acc-num">1,150,000</td><td class="acc-bal">526,182</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-num">💰</div>
+        <h2>61기 전폭 수주반 스탭 회계</h2>
+      </div>
+      <table class="acc-table">
+        <thead>
+          <tr><th>날짜</th><th>내역</th><th>수입</th><th>지출</th><th>잔액</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>12/11</td><td class="acc-name">60기 이월</td><td class="acc-num">329,630</td><td></td><td class="acc-bal">329,630</td></tr>
+          <tr><td>1/5</td><td class="acc-name">교사세미나 등록</td><td></td><td class="acc-num">90,000</td><td class="acc-bal">239,630</td></tr>
+          <tr><td>2/9</td><td class="acc-name">전태룡 총무님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">309,630</td></tr>
+          <tr><td></td><td class="acc-name">최현미 헬퍼님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">379,630</td></tr>
+          <tr><td></td><td class="acc-name">이은희 교사님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">449,630</td></tr>
+          <tr><td></td><td class="acc-name">유정훈 교사님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">519,630</td></tr>
+          <tr><td></td><td class="acc-name">이지혜 반장님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">589,630</td></tr>
+          <tr><td></td><td class="acc-name">정은진 헬퍼님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">659,630</td></tr>
+          <tr><td></td><td class="acc-name">이상협 교사님 회비</td><td class="acc-num">100,000</td><td></td><td class="acc-bal">759,630</td></tr>
+          <tr><td></td><td class="acc-name">차복심 헬퍼님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">829,630</td></tr>
+          <tr><td></td><td class="acc-name">박찬희 서기님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">899,630</td></tr>
+          <tr><td></td><td class="acc-name">유세미 교사님 회비</td><td class="acc-num">100,000</td><td></td><td class="acc-bal">999,630</td></tr>
+          <tr><td></td><td class="acc-name">장유미 회계 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">1,069,630</td></tr>
+          <tr><td></td><td class="acc-name">계인선 헬퍼님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">1,139,630</td></tr>
+          <tr><td></td><td class="acc-name">장윤수 헬퍼님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">1,209,630</td></tr>
+          <tr><td></td><td class="acc-name">백남 교사님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">1,279,630</td></tr>
+          <tr><td></td><td class="acc-name">정직희 교사님 회비</td><td class="acc-num">70,000</td><td></td><td class="acc-bal">1,349,630</td></tr>
+          <tr><td>2/9</td><td class="acc-name">개강준비모임(도시락)</td><td></td><td class="acc-num">288,000</td><td class="acc-bal">1,061,630</td></tr>
+          <tr><td></td><td class="acc-name">상품권(교사,헬퍼)</td><td></td><td class="acc-num">170,000</td><td class="acc-bal">891,630</td></tr>
+          <tr><td></td><td class="acc-name">설선물비</td><td></td><td class="acc-num">200,000</td><td class="acc-bal">691,630</td></tr>
+          <tr><td>4/26</td><td class="acc-name">최현미 헬퍼님</td><td class="acc-num">100,000</td><td></td><td class="acc-bal">791,630</td></tr>
+          <tr><td></td><td class="acc-name">장윤수 헬퍼님</td><td class="acc-num">30,000</td><td></td><td class="acc-bal">821,630</td></tr>
+          <tr><td></td><td class="acc-name">백남 교사님</td><td class="acc-num">30,000</td><td></td><td class="acc-bal">851,630</td></tr>
+          <tr><td></td><td class="acc-name">이상협 교사님</td><td class="acc-num">50,000</td><td></td><td class="acc-bal">901,630</td></tr>
+          <tr><td></td><td class="acc-name">이지혜 반장님</td><td class="acc-num">20,000</td><td></td><td class="acc-bal">921,630</td></tr>
+          <tr><td></td><td class="acc-name">이은희 교사님</td><td class="acc-num">50,000</td><td></td><td class="acc-bal">971,630</td></tr>
+          <tr><td></td><td class="acc-name">유정훈 교사님</td><td class="acc-num">20,000</td><td></td><td class="acc-bal">991,630</td></tr>
+          <tr><td></td><td class="acc-name">정은진 헬퍼님</td><td class="acc-num">20,000</td><td></td><td class="acc-bal">1,011,630</td></tr>
+          <tr><td></td><td class="acc-name">박찬희 서기님</td><td class="acc-num">30,000</td><td></td><td class="acc-bal">1,041,630</td></tr>
+          <tr><td></td><td class="acc-name">전태룡 총무님</td><td class="acc-num">20,000</td><td></td><td class="acc-bal">1,061,630</td></tr>
+          <tr><td></td><td class="acc-name">차복심 헬퍼님</td><td class="acc-num">100,000</td><td></td><td class="acc-bal">1,161,630</td></tr>
+          <tr><td></td><td class="acc-name">정직희 교사님</td><td class="acc-num">50,000</td><td></td><td class="acc-bal">1,211,630</td></tr>
+          <tr><td></td><td class="acc-name">유세미 교사님</td><td class="acc-num">50,000</td><td></td><td class="acc-bal">1,261,630</td></tr>
+          <tr><td></td><td class="acc-name">장유미 회계</td><td class="acc-num">50,000</td><td></td><td class="acc-bal">1,311,630</td></tr>
+          <tr><td>4/28</td><td class="acc-name">임상훈련 후원</td><td></td><td class="acc-num">800,000</td><td class="acc-bal">511,630</td></tr>
+          <tr><td>4/27</td><td class="acc-name">꽃</td><td></td><td class="acc-num">60,000</td><td class="acc-bal">451,630</td></tr>
+          <tr><td>5/17</td><td class="acc-name">꽃</td><td></td><td class="acc-num">75,000</td><td class="acc-bal">376,630</td></tr>
+          <tr><td></td><td class="acc-name">상품권(스승의 날)</td><td></td><td class="acc-num">300,000</td><td class="acc-bal">76,630</td></tr>
+          <tr><td>6/8</td><td class="acc-name">꽃</td><td></td><td class="acc-num">60,000</td><td class="acc-bal">16,630</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- tab-account -->
+
+</div><!-- .page -->
+
+<style>
+  /* ── Info Cards ── */
+  .info-card {
+    background: var(--light);
+    border-left: 4px solid var(--navy);
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    display: flex; align-items: center; gap: 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .info-label { font-size: 11px; font-weight: 700; color: var(--muted); min-width: 86px; white-space: nowrap; }
+  .info-value { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .info-sub { font-size: 10px; color: var(--muted); background: white; padding: 2px 8px; border-radius: 20px; white-space: nowrap; margin-left: auto; }
+
+  /* ── Calendar ── */
+  .cal-month { margin-bottom: 20px; }
+  .cal-month-title {
+    background: var(--navy); color: white;
+    font-size: 13px; font-weight: 700;
+    padding: 7px 14px; border-radius: 6px 6px 0 0;
+    letter-spacing: .06em;
+  }
+  .cal-table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+    table-layout: fixed;
+  }
+  .cal-table th:not(.day-th):not(:last-child),
+  .cal-table td.week-num,
+  .cal-table td:not(.note-cell):not(.week-num) {
+    width: 7.5%;
+  }
+  .cal-table th:first-child, .cal-table td.week-num {
+    width: 10%;
+  }
+  .cal-table th:last-child, .cal-table td.note-cell {
+    width: auto;
+  }
+  .cal-table th {
+    background: #2c5282; color: white;
+    padding: 6px 4px; text-align: center;
+    font-size: 11px; font-weight: 600;
+  }
+  .cal-table th.sun { color: #ffb3b3; }
+  .cal-table td {
+    padding: 7px 4px; text-align: center;
+    border: 1px solid #dee6ef;
+    font-size: 12px;
+  }
+  .cal-table .week-num {
+    background: var(--light); font-weight: 700;
+    color: var(--navy); font-size: 11px;
+    line-height: 1.4;
+  }
+  .train-week {
+    display: block; font-size: 10px; font-weight: 600;
+    color: var(--sky); margin-top: 2px;
+  }
+  .off-week { color: #e65100 !important; }
+  .cal-table .sun { color: #c0392b; font-weight: 600; }
+  .cal-table .note-cell {
+    text-align: left; font-size: 11px;
+    color: var(--navy); padding: 4px 8px;
+    line-height: 1.6;
+  }
+  .note-time { color: var(--muted); font-size: 10px; }
+  .cal-table .cal-empty { background: #f8f9fa; }
+  .cal-table .special-day {
+    background: #fff8e6; color: #b8860b !important;
+    font-weight: 700; border: 1px solid #f0d080;
+  }
+  .cal-table .opening-day {
+    background: #e8f0fb; color: #1a2f4e !important;
+    font-weight: 700; border: 1px solid #a8c4e8;
+  }
+  .cal-table .end-13 {
+    background: #e8f5e9; color: #2e7d32 !important;
+    font-weight: 700;
+  }
+  .cal-table .end-14 {
+    background: #e3f0ff; color: #1a2f4e !important;
+    font-weight: 700;
+  }
+  .pre-week td { background: #fafafa; }
+  .week-row:hover td { background: #f0f6ff; transition: background .1s; }
+  .holiday-day { background: #fff3e0 !important; color: #e65100 !important; font-weight: 600; }
+  .holiday-sun { background: #fff3e0 !important; color: #c0392b !important; font-weight: 700; }
+  .badge-off {
+    display: inline-block; background: #e65100; color: white;
+    font-size: 10px; font-weight: 700; padding: 1px 7px;
+    border-radius: 10px; margin-top: 2px;
+  }
+
+  /* ── 캘린더 모바일 ── */
+  .cal-table { font-size: 10px; }
+  .cal-table th { padding: 5px 2px; font-size: 10px; }
+  .cal-table td { padding: 5px 2px; font-size: 10px; }
+  .cal-table .note-cell { font-size: 10px; padding: 3px 5px; }
+
+  /* ── Fold ── */
+  .fold { margin-top: 14px; }
+  .fold summary {
+    cursor: pointer; list-style: none;
+    background: var(--light); color: var(--navy);
+    font-size: 13px; font-weight: 700;
+    padding: 10px 14px; border-radius: 6px;
+    border-left: 4px solid var(--sky);
+  }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold summary::after { content: "▼"; float: right; font-size: 10px; color: var(--muted); }
+  .fold[open] summary::after { content: "▲"; }
+  .fold[open] summary { border-radius: 6px 6px 0 0; }
+  @media print { .fold > * { display: block; } }
+
+  /* ── Account Table ── */
+  .acc-table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+  }
+  .acc-table th {
+    background: var(--navy); color: white;
+    padding: 8px 6px; font-weight: 600;
+    text-align: center; font-size: 11px; letter-spacing: .03em;
+  }
+  .acc-table td {
+    padding: 7px 6px; text-align: right;
+    border-bottom: 1px solid #dee6ef; vertical-align: middle;
+    color: var(--text);
+  }
+  .acc-table td:first-child { text-align: center; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .acc-table .acc-name { text-align: left; }
+  .acc-table .acc-bal { font-weight: 700; color: var(--navy); }
+  .acc-table tr:nth-child(odd) td { background: var(--light); }
+  .acc-table tr:nth-child(even) td { background: white; }
+</style>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
