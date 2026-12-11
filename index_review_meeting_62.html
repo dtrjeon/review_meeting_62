@@ -221,6 +221,48 @@
 </style>
 </head>
 <body>
+<!-- 첫화면 (공지) -->
+<div id="intro">
+  <div class="in-wrap">
+    <div class="in-hero">
+      <span class="in-pill">공 지</span>
+      <h1>62기 강평회</h1>
+      <p>교사 · 헬퍼 스탭 여러분께</p>
+    </div>
+    <div class="in-card">
+      <div class="in-row"><span class="in-ico">📅</span><span class="in-k">일시</span><span class="in-v">2026년 12월 13일 (주일) 오후 5시 30분</span></div>
+      <div class="in-row"><span class="in-ico">📍</span><span class="in-k">장소</span><span class="in-v">수지채플 701호</span></div>
+      <div class="in-row"><span class="in-ico">👥</span><span class="in-k">대상</span><span class="in-v">목사님, 전도사님, 교사, 헬퍼</span></div>
+    </div>
+    <div class="in-sec">진행 순서</div>
+    <div class="in-list"><div class="in-item"><span class="in-no">1</span><span class="in-t">62기 행정보고</span><span class="in-w">총무</span></div><div class="in-item"><span class="in-no">2</span><span class="in-t">회계보고</span><span class="in-w">회계</span></div><div class="in-item"><span class="in-no">3</span><span class="in-t">그룹별 소회</span><span class="in-w">그룹장</span></div><div class="in-item"><span class="in-no">4</span><span class="in-t">단계별 소회</span><span class="in-w">교사</span></div><div class="in-item"><span class="in-no">5</span><span class="in-t">63기 일정</span><span class="in-w"></span></div><div class="in-item"><span class="in-no">6</span><span class="in-t">자유의견</span><span class="in-w"></span></div></div>
+    <button class="in-btn" onclick="document.getElementById('intro').style.display='none';window.scrollTo(0,0)">강평회 자료 보기 ▶</button>
+  </div>
+</div>
+<style>
+#intro{position:fixed;inset:0;z-index:9999;background:#eef3fa;overflow-y:auto;font-family:inherit}
+#intro .in-wrap{max-width:480px;margin:0 auto;padding:16px 16px 32px}
+#intro .in-hero{background:linear-gradient(135deg,#1a2f4e,#2a6aad);color:#fff;border-radius:22px;padding:22px 16px 24px;text-align:center}
+#intro .in-pill{display:inline-block;background:rgba(255,255,255,.25);font-size:13px;letter-spacing:3px;padding:6px 18px;border-radius:20px}
+#intro .in-hero h1{font-size:26px;margin:14px 0 12px;letter-spacing:0}
+#intro .in-hero p{font-size:13px;margin:0;opacity:.9}
+#intro .in-card{background:#fff;border-radius:22px;padding:8px 18px;margin-top:16px;box-shadow:0 2px 10px rgba(26,47,78,.08)}
+#intro .in-row{display:flex;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid #eef1f5}
+#intro .in-row:last-child{border-bottom:0}
+#intro .in-ico{font-size:22px;width:28px;text-align:center}
+#intro .in-k{font-size:12px;color:#8a97a8;width:34px}
+#intro .in-v{font-size:15px;font-weight:700;color:#1a2f4e;flex:1}
+#intro .in-sec{font-size:13px;font-weight:700;color:#5b6b80;margin:22px 4px 8px;letter-spacing:1px}
+#intro .in-list{background:#fff;border-radius:22px;box-shadow:0 2px 10px rgba(26,47,78,.08);overflow:hidden}
+#intro .in-item{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #eef1f5}
+#intro .in-item:last-child{border-bottom:0}
+#intro .in-no{width:30px;height:30px;border-radius:50%;background:#e8f1fd;color:#2a6aad;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#intro .in-t{font-size:16px;font-weight:700;color:#1a2f4e;flex:1}
+#intro .in-w{font-size:12px;color:#9aa6b5}
+#intro .in-btn{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:14px;background:#1a2f4e;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+@media print{#intro{display:none!important}}
+</style>
+
 
 <!-- Top Header -->
 <div class="top-header">
